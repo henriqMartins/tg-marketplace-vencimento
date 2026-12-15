@@ -9,21 +9,26 @@ informação nasce no cadastro do lote. Sem pagamento online e sem entrega.
 
 Trabalho de Graduação — Fatec Rio Preto, 2026 — Henrique Martins e Yan Henrry.
 
-## Situação (24/11/2026)
+> **✅ Projeto concluído — versão 1 (v1) pronta.** Todas as partes previstas no escopo foram entregues, testadas e integradas, e o sistema foi apresentado na banca final. O que fica para depois da v1 está em [Escopo](#11-escopo).
+>
+> **No ar:** https://tg-marketplace-vencimento.vercel.app (a API dorme sem uso: o primeiro acesso pode levar ~1 min).
+
+## Situação (15/12/2026) — v1 concluída
 
 | Parte | Situação |
 |---|---|
 | Domínio (regras da reserva) | ✅ pronto — 53 testes |
 | Backend (API) | ✅ todos os grupos do contrato (A a G, I · Parceria e J · Pedido) — 382 testes + 3 pulados |
 | Simulação (Monte Carlo) | ✅ pronta, resultados no artigo — 16 testes |
-| Frontend (PWA) | 🔄 todas as telas prontas contra um **mock** do contrato (branch `frontend`); integração com a API real em andamento |
-| Vídeo do sistema | ⏳ para a apresentação final (17/11 a 02/12/2026) |
-| Deploy | 🔄 frontend no ar na Vercel (publica a cada push na `main`); backend pela imagem Docker no Render; dados de demonstração no Neon a carregar |
+| Frontend (PWA) | ✅ todas as telas, ligadas à API real — 400 testes |
+| Vídeo do sistema | ✅ gravado e exibido na apresentação final |
+| Deploy | ✅ frontend na Vercel, API no Render (imagem Docker), banco no Neon |
 
 | Data | Marco |
 |---|---|
 | 09/11/2026 | Versão para a banca: o artigo descreve o sistema tela por tela, pelos protótipos |
 | 17/11 a 02/12/2026 | Apresentação final: o sistema real é mostrado num vídeo |
+| 15/12/2026 | **v1 concluída**: README com a situação final |
 
 ---
 
@@ -215,8 +220,8 @@ previsão; os parâmetros entram como faixas, com procedência em
 └── .env.example              variáveis necessárias, sem valores reais
 ```
 
-O **frontend** (React + TypeScript + Vite, PWA) fica na branch
-[`frontend`](../../tree/frontend), pasta `frontend/`, com README próprio.
+O **frontend** (React + TypeScript + Vite, PWA) fica em `frontend/`, com
+[README próprio](frontend/README.md). Foi desenvolvido na branch `frontend` e juntado na `main`.
 
 ## 6. Stack e hospedagem
 
@@ -370,6 +375,7 @@ Com `DJANGO_DEBUG=false`, o Swagger não existe em produção e o `/admin` abre 
 | Domínio | `python -m unittest discover -s tests -v` em `dominio/` | 53 | não |
 | Simulação | `python -m unittest -v` em `simulacao/` | 16 | não |
 | Backend | `python manage.py test` em `backend/` | 382 + 3 pulados | sim (cria e apaga `test_tg`) |
+| Frontend | `npx vitest run` em `frontend/` | 400 | não |
 
 Regra da casa: **nenhum teste existente pode quebrar.**
 
@@ -514,13 +520,17 @@ Um item só entra como ✅ depois de existir **e** ter sido verificado (a coluna
 | 24/11/2026 | Backend (etapa 15): **pedido** (grupo J) — várias reservas de uma loja com **um código só**; tabela `Pedido`, reservas antigas viram pedidos de 1 item (migração sem perda), código único entre pedidos ativos por **restrição de exclusão** (`btree_gist`); confirmar numa transação com as ofertas **travadas em ordem de id**, cada item pelo mesmo `reservar` do domínio (o domínio não mudou: o código entra pelo `gerador_codigo`); ver, listar, cancelar o pedido ou um item; prévia e retirada do pedido inteiro no balcão; `popular_demo` com o pedido de 2 itens da Ana | 24 testes novos (3 itens com um código; parcial + recusado → 201 com status por item; tudo esgotado → 409 sem código e com recusas; oferta de outra loja, item repetido; cancelar um item; item vencido fora da retirada; código único entre pedidos ativos) + **2 pedidos em ordem inversa → sem deadlock nem venda a mais** e **5 balcões → 1 retirada** (5 rodadas) · controle negativo: sem ordenar as travas, deadlock em 5 de 5 rodadas · migração aplicada, desfeita e reaplicada no banco local (68 reservas → 68 pedidos) · backend: 381 ok + 3 pulados |
 | 25/11/2026 | Correção no ar: bloqueadores de anúncio (uBlock Origin) barram endereços terminados em `/health`, e o app mostrava "O servidor não respondeu" com a API de pé. Rota nova `GET /api/saude` (mesma checagem do banco, sem login); o front passou a usá-la na A1; `/health` fica só para o Health Check do Render | `/health` e `/api/saude`: 200 com banco, 503 sem banco; `/api/saude` responde mesmo com token inválido · backend: 382 ok + 3 pulados · front: 400 testes, lint e build ok |
 
-### Próximos passos
+### Fechamento da v1
 
 | Status | Entrega |
 |---|---|
-| 🔄 | Frontend: trocar o mock pela API real, grupo por grupo (A → B → C → F/G → E → D) |
-| ⏳ | Rodar o [roteiro de testes em tela](docs/roteiro-de-testes-em-tela.md) com a API real |
-| ⏳ | Ensaio e gravação do vídeo do sistema |
-| ⏳ | **17/11 a 02/12/2026** — apresentação final, com o vídeo |
-| ⏳ | Criar os serviços (Neon, Render, Vercel), configurar as variáveis e conferir o CORS |
-| ⏳ | Notificação de oferta nova (Web Push) |
+| ✅ | Frontend ligado à API real, grupo por grupo (A a J) |
+| ✅ | [Roteiro de testes em tela](docs/roteiro-de-testes-em-tela.md) com a API real |
+| ✅ | Ensaio e gravação do vídeo do sistema |
+| ✅ | Apresentação final (17/11 a 02/12/2026), com o vídeo |
+| ✅ | Serviços no ar (Neon, Render, Vercel), variáveis e CORS configurados |
+
+### Depois da v1
+
+Fora da entrega do TG, se o projeto continuar: notificação de oferta nova (Web Push) e
+"esqueci minha senha" (exige envio de e-mail).
